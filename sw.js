@@ -1,5 +1,5 @@
 /* 离线缓存 */
-var CACHE = "kasumi-guitar-v1";
+var CACHE = "kasumi-guitar-v2";
 var ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./favicon.ico",
   "./icons/icon-192.png", "./icons/icon-512.png",
