@@ -245,6 +245,7 @@ button, input, textarea { font: inherit; color: inherit; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 .answer-word { font-size: 20px; font-weight: 650; text-align: center; }
+.answer-ipa { font-size: 14px; color: var(--muted); letter-spacing: .2px; margin-top: -4px; }
 .answer-mean { font-size: 16px; color: var(--muted); text-align: center; line-height: 1.55; }
 .answer-col {
   font-size: 13px;
@@ -494,6 +495,7 @@ textarea { resize: vertical; margin-bottom: 10px; }
           <div class="prompt" id="prompt">正在准备…</div>
           <div class="answer" id="answer" hidden>
             <div class="answer-word" id="answer-word"></div>
+            <div class="answer-ipa" id="answer-ipa" hidden></div>
             <div class="answer-mean" id="answer-mean"></div>
             <div class="answer-col" id="answer-col" hidden></div>
             <button class="speak" id="speak-btn" type="button" aria-label="朗读">🔊 朗读</button>
@@ -700,7 +702,7 @@ textarea { resize: vertical; margin-bottom: 10px; }
   function makeDict(data) {
     var map = {};
     data.words.forEach(function (w, i) {
-      map["w-" + slug(w[1])] = { id: "w-" + slug(w[1]), en: w[1], zh: w[2], cat: w[0], col: w[3] || "", order: i };
+      map["w-" + slug(w[1])] = { id: "w-" + slug(w[1]), en: w[1], zh: w[2], cat: w[0], ipa: w[3] || "", col: w[4] || "", order: i };
     });
     return map;
   }
@@ -1008,10 +1010,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 window.VOCAB_DATA = {
   version: 2,
   categories: [
-    { id: "p1a", name: "第1页·左栏", desc: "according to → measure（25词）" },
-    { id: "p1b", name: "第1页·右栏", desc: "reduce → struggle（27词）" },
-    { id: "p2a", name: "第2页·左栏", desc: "maintain → generation（29词）" },
-    { id: "p2b", name: "第2页·右栏", desc: "belief → previous（33词）" }
+    { id: "p1a", name: "第 1 组", desc: "according to → measure（25词）" },
+    { id: "p1b", name: "第 2 组", desc: "reduce → struggle（27词）" },
+    { id: "p2a", name: "第 3 组", desc: "maintain → generation（29词）" },
+    { id: "p2b", name: "第 4 组", desc: "belief → previous（33词）" }
   ],
 
   templates: [
@@ -1377,6 +1379,9 @@ window.VOCAB_DATA = {
     if (!current) { return; }
     $("answer-word").textContent = current.en;
     $("answer-mean").textContent = current.zh;
+    var ipa = $("answer-ipa");
+    if (ipa && current.ipa) { ipa.textContent = "/" + String(current.ipa).replace(/^\/+|\/+$/g, "") + "/"; ipa.hidden = false; }
+    else if (ipa) { ipa.hidden = true; }
     var col = $("answer-col");
     if (current.col) { col.textContent = current.col; col.hidden = false; }
     else { col.hidden = true; }
